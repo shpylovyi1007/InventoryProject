@@ -36,7 +36,7 @@ public:
 	void SetOwningCanvas(UCanvasPanel* OwningCanvas);
 	void DropItem();
 	bool GridHasHoverItem() const;
-	
+	UInv_HoverItem* GetHoverItem() const;
 	
 	UFUNCTION()
 	void AddItem(UInv_InventoryItem* Item);

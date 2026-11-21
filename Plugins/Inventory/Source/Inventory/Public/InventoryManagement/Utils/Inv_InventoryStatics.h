@@ -6,6 +6,7 @@
 #include "Widgets/Utils/Inv_WidgetUtils.h"
 #include "Inv_InventoryStatics.generated.h"
 
+class UInv_HoverItem;
 class UInv_InventoryItem;
 class UInv_WidgetUtils;
 class UInv_ItemComponent;
@@ -35,6 +36,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Inventory")
 	static void ItemUnhovered(APlayerController* PC);
+	
+	UFUNCTION(BlueprintCallable, Category = "Inventory")
+	static UInv_HoverItem* GetHoverItem(APlayerController* PC);
 };
 
 

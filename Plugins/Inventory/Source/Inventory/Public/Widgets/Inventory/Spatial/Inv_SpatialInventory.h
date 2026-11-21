@@ -5,6 +5,7 @@
 #include "Widgets/Inventory/InventoryBase/Inv_InventoryBase.h"
 #include "Inv_SpatialInventory.generated.h"
 
+class UInv_EquippedGridSlot;
 class UInv_ItemDescription;
 class UCanvasPanel;
 class UButton;
@@ -23,7 +24,7 @@ public:
 	virtual void OnItemHovered(UInv_InventoryItem* InventoryItem) override;
 	virtual void OnItemUnhovered() override;
 	virtual bool HasHoverItem() const override;
-	
+	virtual UInv_HoverItem* GetHoverItem() const override;
 	
 protected:
 	virtual void NativeOnInitialized() override;
@@ -32,6 +33,9 @@ protected:
 	
 	
 private:
+	UPROPERTY()
+	TArray<TObjectPtr<UInv_EquippedGridSlot>> EquippedGridSlots;
+	
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UCanvasPanel> CanvasPanel;
 	
@@ -77,6 +81,9 @@ private:
 	
 	UFUNCTION()
 	void ShowCraftables();
+	
+	UFUNCTION()
+	void EquippedGridSlotClicked(UInv_EquippedGridSlot* EquippedGridSlot, const FGameplayTag& EquipmentTypeTag);
 	
 	void DisableButton(UButton* Button) const;
 	void SetActiveGrid(UInv_InventoryGrid* Grid, UButton* Button);
