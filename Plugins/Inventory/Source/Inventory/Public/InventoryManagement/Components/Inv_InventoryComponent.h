@@ -39,6 +39,12 @@ public:
 	UFUNCTION(Server, Reliable)
 	void Server_ConsumeItem(UInv_InventoryItem* InventoryItem);
 	
+	UFUNCTION(Server, Reliable)
+	void Server_EquipSlotClicked(UInv_InventoryItem* ItemToEquip, UInv_InventoryItem* ItemToUnequip);
+	
+	UFUNCTION(NetMulticast, Reliable)
+	void Multicast_EquipSlotClicked(UInv_InventoryItem* ItemToEquip, UInv_InventoryItem* ItemToUnequip);
+	
 	void SpawnDroppedItem(UInv_InventoryItem* InventoryItem, int32 StackCount);
 	void ToggleInventoryMenu();
 	void AddRepSubObj(UObject* SubObj);

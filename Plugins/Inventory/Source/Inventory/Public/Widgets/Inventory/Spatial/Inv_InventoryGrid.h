@@ -27,7 +27,6 @@ class INVENTORY_API UInv_InventoryGrid : public UUserWidget
 	GENERATED_BODY()
 	
 public:
-	
 	EInv_ItemCategory GetItemCategory() const { return ItemCategory; }
 	FInv_SlotAvailabilityResult HasRoomForItemComponent(const UInv_ItemComponent* ItemComponent);
 	
@@ -37,9 +36,13 @@ public:
 	void DropItem();
 	bool GridHasHoverItem() const;
 	UInv_HoverItem* GetHoverItem() const;
+	float GetTileSize() const { return TileSize; }
+	void ClearHoverItem();
 	
 	UFUNCTION()
 	void AddItem(UInv_InventoryItem* Item);
+	
+	
 protected:
 	virtual void NativeOnInitialized() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
@@ -87,7 +90,6 @@ private:
 	void UnHighlightSlots(const int32 Index, const FIntPoint& Dimensions);
 	void ChangeHoverType(const int32 Index, const FIntPoint& Dimensions, EInv_GridSlotState SlotState);
 	void PutDownOnIndex(const int32 Index);
-	void ClearHoverItem();
 	UUserWidget* GetVisibleCursorWidget();
 	UUserWidget* GetHiddenCursorWidget();
 	bool IsSameStackable(const UInv_InventoryItem* ClickedInventoryItem) const;
