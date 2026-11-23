@@ -38,6 +38,8 @@ public:
 	UInv_HoverItem* GetHoverItem() const;
 	float GetTileSize() const { return TileSize; }
 	void ClearHoverItem();
+	void AssignHoverItem(UInv_InventoryItem* InventoryItem);
+	void OnHide();
 	
 	UFUNCTION()
 	void AddItem(UInv_InventoryItem* Item);
@@ -53,8 +55,8 @@ private:
 	
 	
 	void ConstructGrid();
-	FInv_SlotAvailabilityResult HasRoomForItem(const UInv_InventoryItem* Item);
-	FInv_SlotAvailabilityResult HasRoomForItem(const FInv_ItemManifest& Manifest);
+	FInv_SlotAvailabilityResult HasRoomForItem(const UInv_InventoryItem* Item, const int32 StackAmountOverride = -1);
+	FInv_SlotAvailabilityResult HasRoomForItem(const FInv_ItemManifest& Manifest, const int32 StackAmountOverride = -1);
 	void AddItemToIndices(const FInv_SlotAvailabilityResult& Result, UInv_InventoryItem* NewItem);
 	bool MatchesCategory(const UInv_InventoryItem* Item) const;
 	FVector2D GetDrawSize(const FInv_GridFragment* GridFragment) const;
@@ -76,7 +78,6 @@ private:
 	bool IsRightClick(const FPointerEvent& InMouseEvent) const;
 	bool IsLeftClick(const FPointerEvent& InMouseEvent) const;
 	void PickUp(UInv_InventoryItem* ClickedInventoryItem, const int32 GridIndex);
-	void AssignHoverItem(UInv_InventoryItem* InventoryItem);
 	void AssignHoverItemWithIndex(UInv_InventoryItem* InventoryItem, const int32 GridIndex, const int32 PreviousGridIndex);
 	void RemoveItemFromGrid(UInv_InventoryItem* InventoryItem, const int32 GridIndex);
 	void UpdateTileParameters(const FVector2D& CanvasPosition, const FVector2D& MousePosition);
@@ -101,7 +102,7 @@ private:
 	bool ShouldFillInStack(const int32 HoveredStackCount, const int32 RoomInClickedSlot) const;
 	void FillInStack(const int32 FillAmount, const int32 Remainder, const int32 Index);
 	void CreateItemPopUp(const int32 GridIndex);
-	
+	void PutHoverItemBack();
 	
 	UPROPERTY(EditAnywhere, Category = "Inventory")
 	TSubclassOf<UInv_ItemPopUp> ItemPopUpClass;
@@ -144,6 +145,9 @@ private:
 	
 	UFUNCTION()
 	void OnPopUpMenuConsume(const int32 GridIndex);
+	
+	UFUNCTION()
+	void OnInventoryMenuToggled(bool bOpen);
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), Category = "Inventory")
 	EInv_ItemCategory ItemCategory;

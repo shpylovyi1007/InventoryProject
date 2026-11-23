@@ -22,6 +22,7 @@ class INVENTORY_API UInv_EquippedGridSlot : public UInv_GridSlot
 public:
 	FEquippedGridSlotClicked EquippedGridSlotClicked;
 	UInv_EquippedSlottedItem* OnItemEquipped(UInv_InventoryItem* Item, const FGameplayTag& EquipmentTag, float TileSize);
+	void SetEquippedSlottedItem(UInv_EquippedSlottedItem* Item) { EquippedSlottedItem = Item; }
 	
 protected:
 	virtual void NativeOnMouseEnter(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;

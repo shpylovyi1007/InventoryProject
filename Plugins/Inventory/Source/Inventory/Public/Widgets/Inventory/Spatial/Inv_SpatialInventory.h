@@ -74,7 +74,8 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Inventory")
 	float DescriptionTimerDelay = 0.3f;
 	
-	UInv_ItemDescription* GetItemDescription();
+	TWeakObjectPtr<UInv_InventoryGrid> ActiveGrid;
+	
 	
 	UFUNCTION()
 	void ShowEquippables();
@@ -89,13 +90,18 @@ private:
 	void EquippedGridSlotClicked(UInv_EquippedGridSlot* EquippedGridSlot, const FGameplayTag& EquipmentTypeTag);
 	
 	UFUNCTION()
-	void EquippedSlottedItemClicked(UInv_EquippedSlottedItem* SlottedItem);
+	void EquippedSlottedItemClicked(UInv_EquippedSlottedItem* EquippedSlottedItem);
 	
+	UInv_ItemDescription* GetItemDescription();
 	void DisableButton(UButton* Button) const;
 	void SetActiveGrid(UInv_InventoryGrid* Grid, UButton* Button);
 	void SetItemDescriptionSizeAndPosition(UInv_ItemDescription* ItemDescription, UCanvasPanel* CanvasPanel) const;
 	bool CanEquipHoverItem(UInv_EquippedGridSlot* EquippedGridSlot, const FGameplayTag& EquipmentTypeTag) const;
+	UInv_EquippedGridSlot* FindSlotWithEquippedItem(UInv_InventoryItem* EquippedItem) const;
+	void ClearSlotOfItem(UInv_EquippedGridSlot* EquippedGridSlot);
+	void RemoveEquippedSlottedItem(UInv_EquippedSlottedItem* EquippedSlottedItem);
+	void MakeEquippedSlottedItem(UInv_EquippedSlottedItem* EquippedSlottedItem, UInv_EquippedGridSlot* EquippedGridSlot, UInv_InventoryItem* ItemToEquip);
+	void BroadcastSlotClickedDelegates(UInv_InventoryItem* ItemToEquip, UInv_InventoryItem* ItemToUnequip) const;
 	
-	TWeakObjectPtr<UInv_InventoryGrid> ActiveGrid;
 	
 };

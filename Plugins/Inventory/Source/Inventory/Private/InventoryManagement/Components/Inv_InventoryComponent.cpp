@@ -118,7 +118,8 @@ void UInv_InventoryComponent::Server_EquipSlotClicked_Implementation(UInv_Invent
 
 void UInv_InventoryComponent::Multicast_EquipSlotClicked_Implementation(UInv_InventoryItem* ItemToEquip, UInv_InventoryItem* ItemToUnequip)
 {
-	
+	OnItemEquipped.Broadcast(ItemToEquip);
+	OnItemUnequipped.Broadcast(ItemToUnequip);
 }
 
 void UInv_InventoryComponent::SpawnDroppedItem(UInv_InventoryItem* InventoryItem, int32 StackCount)
@@ -148,6 +149,7 @@ void UInv_InventoryComponent::ToggleInventoryMenu()
 	{
 		OpenInventoryMenu();
 	}
+	OnInventoryMenuToggled.Broadcast(bInventoryMenuOpen);
 }
 
 void UInv_InventoryComponent::AddRepSubObj(UObject* SubObj)
