@@ -3,6 +3,7 @@
 #include "EquipmentManagement/ProxyMesh/Inv_ProxyMesh.h"
 
 #include "EquipmentManagement/Components/Inv_EquipmentComponent.h"
+#include "GameFramework/Character.h"
 
 
 AInv_ProxyMesh::AInv_ProxyMesh()
@@ -23,5 +24,47 @@ void AInv_ProxyMesh::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	DelayedInitializeOwner();
+}
+
+void AInv_ProxyMesh::DelayedInitializeOwner()
+{
+	UWorld* World = GetWorld();
+	if (!IsValid(World))
+	{
+		DelayedInitialization();
+		return;
+	}
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!IsValid(PC))
+	{
+		DelayedInitialization();
+		return;
+	}
+	ACharacter* Character = Cast<ACharacter>(PC->GetPawn());
+	if (!IsValid(Character))
+	{
+		DelayedInitialization();
+		return;
+	}
+	USkeletalMeshComponent* CharacterMesh = Character->GetMesh();
+	if (!IsValid(CharacterMesh))
+	{
+		DelayedInitialization();
+		return;
+	}
+	
+	SourceMesh = CharacterMesh;
+	Mesh->SetSkeletalMesh(SourceMesh->GetSkeletalMeshAsset());
+	Mesh->SetAnimInstanceClass(SourceMesh->GetAnimInstance()->GetClass());
+	
+	EquipmentComponent->InitializeOwner(PC);
+}
+
+void AInv_ProxyMesh::DelayedInitialization()
+{
+	FTimerDelegate TimerDelegate;
+	TimerDelegate.BindUObject(this, &AInv_ProxyMesh::DelayedInitializeOwner);
+	GetWorld()->GetTimerManager().SetTimerForNextTick(TimerDelegate);
 }
 
