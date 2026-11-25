@@ -117,6 +117,16 @@ void FInv_StrengthModifier::OnUnequip(APlayerController* PC)
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, FString::FString::Printf(TEXT("Item unequipped. Strength decreased by: %f"), GetValue()));
 }
 
+void FInv_ArmorModifier::OnEquip(APlayerController* PC)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Green, FString::Printf(TEXT("Item equipped. Armor increased by: %f"), GetValue()));
+}
+
+void FInv_ArmorModifier::OnUnequip(APlayerController* PC)
+{
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Red, FString::FString::Printf(TEXT("Item unequipped. Armor decreased by: %f"), GetValue()));
+}
+
 void FInv_EquipmentFragment::OnEquip(APlayerController* PC)
 {
 	if (bEquipped) return;

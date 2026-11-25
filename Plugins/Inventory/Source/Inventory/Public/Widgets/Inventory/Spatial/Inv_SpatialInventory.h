@@ -69,13 +69,25 @@ private:
 	UPROPERTY()
 	TObjectPtr<UInv_ItemDescription> ItemDescription;
 	
+	UPROPERTY(EditAnywhere, Category = "Inventory")
+	TSubclassOf<UInv_ItemDescription> EquippedItemDescriptionClass;
+	
+	UPROPERTY()
+	TObjectPtr<UInv_ItemDescription> EquippedItemDescription;
+	
 	FTimerHandle DescriptionTimer;
+	FTimerHandle EquippedDescriptionTimer;
 	
 	UPROPERTY(EditAnywhere, Category = "Inventory")
 	float DescriptionTimerDelay = 0.3f;
 	
+	UPROPERTY(EditAnywhere, Category = "Inventory")
+	float EquippedDescriptionTimerDelay = 0.3f;
+	
 	TWeakObjectPtr<UInv_InventoryGrid> ActiveGrid;
 	
+	UFUNCTION()
+	void ShowEquippedItemDescription(UInv_InventoryItem* Item);
 	
 	UFUNCTION()
 	void ShowEquippables();
@@ -93,9 +105,11 @@ private:
 	void EquippedSlottedItemClicked(UInv_EquippedSlottedItem* EquippedSlottedItem);
 	
 	UInv_ItemDescription* GetItemDescription();
+	UInv_ItemDescription* GetEquippedItemDescription();
 	void DisableButton(UButton* Button) const;
 	void SetActiveGrid(UInv_InventoryGrid* Grid, UButton* Button);
-	void SetItemDescriptionSizeAndPosition(UInv_ItemDescription* ItemDescription, UCanvasPanel* CanvasPanel) const;
+	void SetItemDescriptionSizeAndPosition(UInv_ItemDescription* Description, UCanvasPanel* Panel) const;
+	void SetEquippedItemDescriptionSizeAndPosition(UInv_ItemDescription* Description, UInv_ItemDescription* EquippedDescription, UCanvasPanel* Panel) const;
 	bool CanEquipHoverItem(UInv_EquippedGridSlot* EquippedGridSlot, const FGameplayTag& EquipmentTypeTag) const;
 	UInv_EquippedGridSlot* FindSlotWithEquippedItem(UInv_InventoryItem* EquippedItem) const;
 	void ClearSlotOfItem(UInv_EquippedGridSlot* EquippedGridSlot);

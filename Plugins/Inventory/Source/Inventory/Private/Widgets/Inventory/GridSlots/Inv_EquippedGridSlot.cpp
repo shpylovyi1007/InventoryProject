@@ -26,8 +26,11 @@ UInv_EquippedSlottedItem* UInv_EquippedGridSlot::OnItemEquipped(UInv_InventoryIt
 	
 	EquippedSlottedItem = CreateWidget<UInv_EquippedSlottedItem>(GetOwningPlayer(), EquippedSlottedItemClass);
 	EquippedSlottedItem->SetInventoryItem(Item);
+	EquippedSlottedItem->SetEquipmentTypeTag(EquipmentTag);
 	EquippedSlottedItem->UpdateStackCount(0);
 	SetInventoryItem(Item);
+	SetOccupiedTexture();
+	Image_GrayedOutIcon->SetVisibility(ESlateVisibility::Collapsed);
 	
 	const FInv_ImageFragment* ImageFragment = GetFragment<FInv_ImageFragment>(Item, FragmentTags::IconFragment);
 	if (!ImageFragment) return nullptr;
@@ -57,6 +60,7 @@ void UInv_EquippedGridSlot::NativeOnMouseEnter(const FGeometry& InGeometry, cons
 	if (!IsAvailable()) return;
 	UInv_HoverItem* HoverItem = UInv_InventoryStatics::GetHoverItem(GetOwningPlayer());
 	if (!IsValid(HoverItem)) return;
+	if (IsValid(EquippedSlottedItem)) return;
 	
 	if (HoverItem->GetItemType().MatchesTag(EquipmentTypeTag))
 	{
@@ -70,6 +74,7 @@ void UInv_EquippedGridSlot::NativeOnMouseLeave(const FPointerEvent& InMouseEvent
 	if (!IsAvailable()) return;
 	UInv_HoverItem* HoverItem = UInv_InventoryStatics::GetHoverItem(GetOwningPlayer());
 	if (!IsValid(HoverItem)) return;
+	if (IsValid(EquippedSlottedItem)) return;
 	
 	if (HoverItem->GetItemType().MatchesTag(EquipmentTypeTag))
 	{
