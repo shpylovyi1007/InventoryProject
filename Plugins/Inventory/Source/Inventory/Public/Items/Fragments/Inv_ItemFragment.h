@@ -223,6 +223,15 @@ struct FInv_ArmorModifier : public FInv_EquipModifier
 };
 
 USTRUCT(BlueprintType)
+struct FInv_DamageModifier : public FInv_EquipModifier
+{
+	GENERATED_BODY()
+	
+	virtual void OnEquip(APlayerController* PC) override;
+	virtual void OnUnequip(APlayerController* PC) override;
+};
+
+USTRUCT(BlueprintType)
 struct FInv_EquipmentFragment : public FInv_InventoryItemFragment
 {
 	GENERATED_BODY()

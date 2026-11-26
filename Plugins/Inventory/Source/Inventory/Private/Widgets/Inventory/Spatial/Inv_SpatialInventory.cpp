@@ -77,6 +77,18 @@ void UInv_SpatialInventory::EquippedSlottedItemClicked(UInv_EquippedSlottedItem*
 	if (IsValid(GetHoverItem()) && GetHoverItem()->IsStackable()) return;
 	
 	UInv_InventoryItem* ItemToEquip = IsValid(GetHoverItem()) ? GetHoverItem()->GetInventoryItem() : nullptr;
+	
+	if (IsValid(ItemToEquip))
+	{
+		const FGameplayTag& SlotEquipmentType = EquippedSlottedItem->GetEquipmentTypeTag();
+		const FInv_ItemManifest& Manifest = ItemToEquip->GetItemManifest();
+		if (Manifest.GetItemCategory() != EInv_ItemCategory::Equippable ||
+			!Manifest.GetItemType().MatchesTag(SlotEquipmentType))
+		{
+			return;
+		}
+	}
+
 	UInv_InventoryItem* ItemToUnequip = EquippedSlottedItem->GetInventoryItem();
 	UInv_EquippedGridSlot* EquippedGridSlot = FindSlotWithEquippedItem(ItemToUnequip);
 	ClearSlotOfItem(EquippedGridSlot);

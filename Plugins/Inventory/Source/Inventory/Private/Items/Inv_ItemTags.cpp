@@ -7,7 +7,9 @@ namespace GameItems
 		namespace Weapons
 		{
 			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Axe, "GameItems.Equipment.Weapons.Axe", "Axe")
-			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Sword, "GameItems.Equipment.Weapons.Sword", "Sword")
+			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Bloodthorn, "GameItems.Equipment.Weapons.Bloodthorn", "Bloodthorn")
+			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Shadowbane, "GameItems.Equipment.Weapons.Shadowbane", "Shadowbane")
+			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Staff, "GameItems.Equipment.Weapons.Staff", "Staff")
 			UE_DEFINE_GAMEPLAY_TAG_COMMENT(Knife, "GameItems.Equipment.Weapons.Knife", "Knife")
 		}
 
