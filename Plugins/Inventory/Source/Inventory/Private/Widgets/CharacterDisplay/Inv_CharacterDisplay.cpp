@@ -1,6 +1,6 @@
 
 
-#include "Widget/CharacterDisplay/Inv_CharacterDisplay.h"
+#include "Widgets/CharacterDisplay/Inv_CharacterDisplay.h"
 
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "EquipmentManagement/ProxyMesh/Inv_ProxyMesh.h"
